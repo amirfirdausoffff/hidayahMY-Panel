@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mushaf Al-Quran - HidayahMY</title>
+<meta name="description" content="Baca Al-Quran secara online dalam susunan Mushaf Madinah 604 muka surat, dua muka seperti mushaf sebenar. Pilih tulisan QCF V2 atau tajwid berwarna QCF V4.">
+<link rel="canonical" href="https://hidayahmy.com/quran.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hidayahmy.com/quran.html">
+<meta property="og:title" content="Mushaf Al-Quran Online - HidayahMY">
+<meta property="og:description" content="Mushaf Madinah 604 muka surat, paparan dua muka seperti mushaf sebenar, dengan pilihan tajwid berwarna.">
+<meta property="og:image" content="https://hidayahmy.com/assets/hidayahicon.png">
+<meta name="theme-color" content="#0C1F1D">
+<link rel="icon" type="image/png" href="assets/hidayahicon.png">
+<link rel="apple-touch-icon" href="assets/hidayahicon.png">
+<link rel="preconnect" href="https://verses.quran.foundation" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/QCF4_QBSML.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'QCF4QBSML';src:url('assets/fonts/QCF4_QBSML.ttf') format('truetype');font-display:block}
+
+:root{
+    --c1:#0C1F1D;--c2:#132E2B;--c3:#1A3D39;
+    --gold:#D4A853;--gold-l:#E8C97A;--gold-d:#B8923F;
+    --cream:#FAF5EB;--txt3:#8BA5A0;
+    /* page (paper) theme */
+    --paper:#FDF8EC;--paper-2:#F6EDD8;--ink:#1B1B1B;--frame:#B8923F;--frame-2:#1F5A4F;
+    --meta:#6B5A36;--hl:rgba(212,168,83,.28);--hdr-filter:none;
+    --desk:radial-gradient(ellipse at 50% 35%,#1A3D39 0%,#0C1F1D 70%);
+}
+:root[data-reader="night"]{
+    --paper:#15201E;--paper-2:#101917;--ink:#ECE6D6;--frame:#8C7238;--frame-2:#4F8F81;
+    --meta:#B9A77B;--hl:rgba(212,168,83,.22);--hdr-filter:invert(1) sepia(.25) brightness(.95);
+    --desk:radial-gradient(ellipse at 50% 35%,#0f1b19 0%,#060c0b 70%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--c1);color:var(--cream);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,select,input{font-family:inherit}
+
+/* ═══ TOP BAR ═══ */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;gap:1rem;padding:0 1.25rem;background:rgba(12,31,29,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(212,168,83,.12)}
+.logo{display:flex;align-items:center;gap:9px;color:var(--cream);text-decoration:none;flex-shrink:0}
+.logo img{width:30px;height:30px;border-radius:8px}
+.logo b{font-size:.98rem;font-weight:800;letter-spacing:-.4px}
+.logo small{display:block;font-size:.62rem;font-weight:700;color:var(--gold);letter-spacing:1.6px;text-transform:uppercase;margin-top:1px}
+.ctrls{display:flex;align-items:center;gap:.6rem;margin-left:auto}
+.sel,.pg-in{height:38px;border-radius:12px;border:1px solid rgba(250,245,235,.12);background:rgba(250,245,235,.06);color:var(--cream);font-size:.8rem;font-weight:600;padding:0 .75rem;outline:none;transition:border-color .2s}
+.sel{max-width:190px;cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:1.9rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23D4A853' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center}
+.sel option{background:#132E2B;color:var(--cream)}
+.cb-btn{display:flex;align-items:center;gap:.45rem;text-align:left;min-width:0;white-space:nowrap}
+.cb-btn .cb-lbl{overflow:hidden;text-overflow:ellipsis}
+.cb-btn .cb-ar{font-family:'Amiri',serif;color:var(--gold);font-size:.95rem;font-weight:400;line-height:1}
+.cb-btn[aria-expanded="true"]{border-color:rgba(212,168,83,.7)}
+#surahCb{width:210px}#juzCb{width:112px}
+.cb-pop{position:fixed;z-index:80;background:#10262380;background:rgba(16,38,35,.98);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(212,168,83,.25);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;color:var(--cream)}
+.cb-pop[hidden]{display:none}
+.cb-search{display:flex;align-items:center;gap:.5rem;padding:.65rem .8rem;border-bottom:1px solid rgba(250,245,235,.08)}
+.cb-search svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.cb-q{flex:1;min-width:0;height:34px;border:none;background:transparent;color:var(--cream);font-size:.88rem;font-weight:600;outline:none}
+.cb-q::placeholder{color:var(--txt3);font-weight:500}
+.cb-list{list-style:none;overflow-y:auto;overscroll-behavior:contain;padding:.35rem;scrollbar-width:thin;scrollbar-color:rgba(212,168,83,.35) transparent}
+.cb-list li{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:10px;cursor:pointer}
+.cb-list li.act{background:rgba(212,168,83,.14)}
+.cb-list li.cur .cb-n{background:var(--gold);color:var(--c1);border-color:var(--gold)}
+.cb-n{flex-shrink:0;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(212,168,83,.35);font-size:.72rem;font-weight:800;color:var(--gold)}
+.cb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cb-t b{font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-t small{font-size:.68rem;color:var(--txt3);font-weight:600}
+.cb-list .cb-ar{font-family:'Amiri',serif;font-size:1.15rem;color:var(--gold-l);direction:rtl;flex-shrink:0}
+.cb-empty{padding:1.2rem;text-align:center;font-size:.8rem;color:var(--txt3)}
+.cb-list mark{background:none;color:var(--gold-l)}
+.sel:hover,.pg-in:hover,.sel:focus,.pg-in:focus{border-color:rgba(212,168,83,.55)}
+.pg-box{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--txt3);font-weight:600}
+.pg-in{width:64px;text-align:center;padding:0 .4rem;-moz-appearance:textfield}
+.pg-in::-webkit-outer-spin-button,.pg-in::-webkit-inner-spin-button{-webkit-appearance:none}
+.seg{display:flex;background:rgba(250,245,235,.06);border:1px solid rgba(250,245,235,.1);border-radius:12px;padding:3px;gap:2px}
+.seg button{height:30px;padding:0 .8rem;border:none;border-radius:9px;background:transparent;color:var(--txt3);font-size:.74rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap}
+.seg button.on{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:var(--c1)}
+.seg button:not(.on):hover{color:var(--cream)}
+.seg button:disabled{opacity:.35;cursor:default}
+.seg-ic{display:grid;place-items:center;width:26px;color:var(--gold)}
+.seg-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg.zoom button{padding:0 .6rem;font-size:.78rem}
+.seg.zoom #zVal{min-width:50px;font-size:.72rem;color:var(--cream)}
+.seg .tj-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:conic-gradient(#d32f2f 0 25%,#2e7d32 0 50%,#1565c0 0 75%,#ef6c00 0);vertical-align:1px}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid rgba(250,245,235,.12);background:rgba(250,245,235,.06);color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.ib:hover{border-color:rgba(212,168,83,.55);color:var(--gold)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more{display:none}
+
+/* ═══ STAGE ═══ */
+.stage{position:fixed;top:64px;bottom:58px;left:0;right:0;background:var(--desk);display:flex;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(212,168,83,.35) transparent}
+.stage::before{content:'';position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23D4A853' stroke-width='.6'/%3E%3C/svg%3E");background-size:80px 80px;pointer-events:none}
+.book{position:relative;flex-shrink:0;margin:auto;display:flex;flex-direction:row-reverse;perspective:2600px;filter:drop-shadow(0 30px 45px rgba(0,0,0,.45))}
+.book.single{flex-direction:row}
+
+/* ═══ PAGE ═══ */
+.page{position:relative;width:var(--pgw);height:var(--pgh);background:var(--paper);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+.flow{position:relative;height:100%}
+.mus{position:relative;width:var(--pw);height:var(--ph);display:flex;flex-direction:column;padding:calc(var(--ph)*.028) calc(var(--pw)*.055) calc(var(--ph)*.022)}
+
+/* ═══ mushaf + terjemahan, printed style ═══
+   "flow": the mushaf block floats to the spine side and the translation runs
+   down the outer margin, then on underneath it (an L shape), on both pages.
+   "stack": phones, translation below the page. */
+.trt{display:none}
+:root[data-tr="flow"] .flow{overflow:hidden;padding:var(--pp)}
+:root[data-tr="flow"] .trt,:root[data-tr="stack"] .trt{display:block}
+:root[data-tr="flow"] .mus{float:left;margin:0 var(--gap) calc(var(--gap) * .6) 0;border-radius:6px;background:var(--paper);box-shadow:0 0 0 1px color-mix(in srgb,var(--frame) 35%,transparent),0 4px 14px rgba(120,90,30,.08)}
+:root[data-tr="flow"] .page.l .mus{float:right;margin:0 0 calc(var(--gap) * .6) var(--gap)}
+:root[data-tr="flow"] .trt{font-size:calc(var(--pgh) * .016);font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-optical-sizing:auto;color:var(--ink);line-height:1.36;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+:root[data-tr="stack"] .page{height:auto}
+:root[data-tr="stack"] .flow{height:auto}
+:root[data-tr="stack"] .trt{padding:.4rem calc(var(--pw)*.07) 1.2rem;border-top:1px solid color-mix(in srgb,var(--frame) 45%,transparent);font:calc(var(--ph)*.028)/1.6 'Source Serif 4',Georgia,serif;color:var(--ink);text-align:left}
+.tr-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15em .6em;padding:.15em 0 .35em;margin-bottom:.45em;border-bottom:1px solid color-mix(in srgb,var(--frame) 45%,transparent);font:700 .68em/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--frame)}
+.tr-h span:last-child{letter-spacing:.02em;text-transform:none;font-weight:600;opacity:.85;font-size:.95em}
+:root[data-tr="stack"] .tr-h{font-size:.66rem;padding:.6rem 0 .5rem}
+.tp{margin:0 0 .45em}
+.tv{padding:.04em .1em;border-radius:.3em;cursor:pointer;transition:background-color .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tv .n{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .2em;margin:0 .28em 0 .08em;border:1px solid var(--frame);border-radius:999px;font:700 .62em/1 'Plus Jakarta Sans',sans-serif;color:var(--frame);vertical-align:.12em}
+.tv.hl,.w.hv,.tv.hv{background:var(--hl)}
+.tv-s{display:flex;align-items:center;gap:.5em;margin:.3em 0 .45em;font:700 .72em/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;color:var(--frame);text-transform:uppercase}
+.tv-s::before,.tv-s::after{content:'';flex:1;border-top:1px solid currentColor;opacity:.45}
+.tv-s b{font-family:'Amiri',serif;font-weight:400;font-size:1.4em;letter-spacing:0;text-transform:none;color:var(--ink);opacity:.85}
+.tr-f{display:none;position:absolute;bottom:calc(var(--pp) * .35);font:italic 400 calc(var(--pgh)*.0125)/1 'Source Serif 4',Georgia,serif;color:var(--meta);opacity:.8;white-space:nowrap}
+.page.r .tr-f,.book.single .page .tr-f{right:var(--pp)}
+.page.l .tr-f{left:var(--pp)}
+:root[data-tr="stack"] .tr-f{display:block;position:static;padding:0 calc(var(--pw)*.07) 1rem;text-align:center;font-size:.72rem}
+.tr-msg{font:500 .85em/1.5 'Plus Jakarta Sans',sans-serif;color:var(--meta);text-align:center;padding-top:2em}
+/* page text longer than the space: fade + "continue" button */
+.tr-more{display:none;position:absolute;z-index:6;bottom:calc(var(--pp) * .15);align-items:center;gap:.3em;padding:.35em .8em;border-radius:999px;border:1px solid color-mix(in srgb,var(--frame) 70%,transparent);background:var(--paper);color:var(--frame);font:700 calc(var(--pgh)*.0135)/1 'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(120,90,30,.12)}
+.tr-more:hover{background:var(--frame);color:var(--paper)}
+.page.r .tr-more,.book.single .page .tr-more{left:calc(var(--pp) + var(--pw) + var(--gap))}
+.page.l .tr-more{right:calc(var(--pp) + var(--pw) + var(--gap))}
+:root[data-tr="flow"] .page.tr-over .tr-more{display:inline-flex}
+:root[data-tr="flow"] .page.tr-over .flow::after{content:'';position:absolute;left:0;right:0;bottom:var(--pp);height:3.2em;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+/* full-page translation reader */
+.sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,12,11,.55);backdrop-filter:blur(4px)}
+.sheet[hidden]{display:none}
+.sheet-in{width:min(640px,100%);max-height:min(82vh,900px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid color-mix(in srgb,var(--frame) 40%,transparent);font:700 .8rem/1.3 'Plus Jakarta Sans',sans-serif;color:var(--frame);letter-spacing:.06em;text-transform:uppercase}
+.sheet-h button{width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--frame) 50%,transparent);background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.sheet-b{position:relative;overflow-y:auto;padding:1.1rem 1.4rem 1.5rem;font:1.02rem/1.7 'Source Serif 4',Georgia,serif;text-align:justify;hyphens:auto}
+.sheet-f{padding:.7rem 1.4rem;border-top:1px solid color-mix(in srgb,var(--frame) 30%,transparent);font:italic .8rem/1.2 'Source Serif 4',Georgia,serif;color:var(--meta)}
+.page::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,90,30,.07) 100%)}
+:root[data-reader="night"] .page::after{background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.25) 100%)}
+.page.r{border-radius:3px 10px 10px 3px}
+.page.l{border-radius:10px 3px 3px 10px}
+.page.r::before,.page.l::before{content:'';position:absolute;top:0;bottom:0;width:9%;pointer-events:none;z-index:2}
+.page.r::before{left:0;background:linear-gradient(90deg,rgba(80,55,15,.22),rgba(80,55,15,.06) 35%,transparent)}
+.page.l::before{right:0;background:linear-gradient(270deg,rgba(80,55,15,.22),rgba(80,55,15,.06) 35%,transparent)}
+:root[data-reader="night"] .page.r::before{background:linear-gradient(90deg,rgba(0,0,0,.55),transparent)}
+:root[data-reader="night"] .page.l::before{background:linear-gradient(270deg,rgba(0,0,0,.55),transparent)}
+.single .page{border-radius:10px}
+.single .page::before{display:none}
+/* stacked page edges */
+.book:not(.single) .page.r{box-shadow:3px 0 0 -1px var(--paper-2),6px 0 0 -2px var(--paper-2)}
+.book:not(.single) .page.l{box-shadow:-3px 0 0 -1px var(--paper-2),-6px 0 0 -2px var(--paper-2)}
+
+.meta{position:relative;height:calc(var(--ph)*.046);flex-shrink:0}
+.meta svg,.foot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.frame{position:relative;flex:1;min-height:0;border:1.5px solid var(--frame);border-radius:4px;padding:3px;display:flex}
+.frame-in{flex:1;min-height:0;border:1px solid var(--frame-2);border-radius:2px;outline:1px solid var(--frame);outline-offset:2px;padding:calc(var(--ph)*.008) calc(var(--pw)*.025);display:flex;flex-direction:column}
+.frame::before,.frame::after{content:'';position:absolute;width:12px;height:12px;border:1.5px solid var(--frame);transform:rotate(45deg);background:var(--paper);left:50%;margin-left:-6px;z-index:1}
+.frame::before{top:-7px}.frame::after{display:none}
+.foot{position:relative;height:calc(var(--ph)*.05);flex-shrink:0}
+.pn-d{font-family:'Amiri',serif;fill:var(--ink)}
+.pn-o{font-family:'QCF4QBSML';fill:var(--frame)}
+
+/* lines */
+.lines{flex:1;min-height:0;display:grid;grid-template-rows:repeat(15,1fr);position:relative}
+.page.opening .lines{grid-template-rows:2fr repeat(8,1fr) 3fr}
+.page.opening .frame-in{border-radius:46% 46% 6px 6px / 14% 14% 2% 2%}
+.ln{display:flex;align-items:center;justify-content:center;min-width:0;overflow:visible;line-height:1;white-space:nowrap}
+.lw{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap;column-gap:.22em}
+.ln.just .lw{width:100%;justify-content:space-between}
+.w{display:inline-block;color:var(--ink);cursor:pointer;border-radius:.18em;padding:0 .015em;transition:background-color .15s;font-feature-settings:normal}
+.w.hl{background:var(--hl)}
+/* COLRv1 tajweed glyphs paint their black layers in fixed black, not
+   currentColor; invert + hue-rotate keeps the rule colours but makes ink light. */
+:root[data-reader="night"][data-font="v4"] .lw{filter:invert(1) hue-rotate(180deg) brightness(1.05)}
+:root[data-reader="night"][data-font="v4"] .w.hl{background:rgba(43,87,172,.3)}
+.w.end{padding:0 .03em}
+.lines.loading .lw{visibility:hidden}
+.lines.loading::after{content:'';position:absolute;inset:6% 4%;background:repeating-linear-gradient(180deg,transparent 0,transparent calc(100%/15*.3),rgba(184,146,63,.11) calc(100%/15*.3),rgba(184,146,63,.11) calc(100%/15*.7),transparent calc(100%/15*.7),transparent calc(100%/15));animation:shim 1.4s ease-in-out infinite}
+@keyframes shim{50%{opacity:.35}}
+
+.sh{position:relative;width:100%;height:92%;display:flex;align-items:center;justify-content:center}
+.sh img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:var(--hdr-filter)}
+.sh svg,.bsm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bsm{position:relative;width:100%;height:100%}
+.qtext{font-family:'QCF4QBSML';fill:var(--ink)}
+
+/* ═══ page turn (drag or animated) ═══ */
+.book{touch-action:pan-y;cursor:grab}
+.book.dragging{cursor:grabbing}
+.book.zoomed{touch-action:pan-x pan-y}
+.stage::before{position:fixed;top:64px;bottom:58px}
+.measure{position:fixed;left:-30000px;top:0;display:flex;visibility:hidden;pointer-events:none}
+.flip{position:absolute;top:0;bottom:0;width:var(--pgw);transform-style:preserve-3d;z-index:20;pointer-events:none;will-change:transform}
+.flip.on-l,.flip.pivot-r{left:0;transform-origin:right center}
+.flip.on-r{right:0;transform-origin:left center}
+.flip>.page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip>.back{transform:rotateY(180deg)}
+.page.blank{background:linear-gradient(90deg,var(--paper-2),var(--paper))}
+.under{position:absolute;top:0;z-index:10}
+.under.slot-l{left:0}.under.slot-r{right:0}
+.shade,.cast{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:7}
+/* the lifted sheet darkens toward the fold (spine side) */
+.flip.on-l .front .shade{background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.4))}
+.flip.on-l .back .shade{background:linear-gradient(270deg,rgba(0,0,0,.04),rgba(0,0,0,.4))}
+.flip.on-r .front .shade{background:linear-gradient(270deg,rgba(0,0,0,.04),rgba(0,0,0,.4))}
+.flip.on-r .back .shade{background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,.4))}
+/* shadow the turning sheet casts on the page being uncovered */
+.under.slot-l .cast{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 35%,transparent 70%)}
+.under.slot-r .cast{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 35%,transparent 70%)}
+/* corner fold hint on hover */
+.curl{position:absolute;bottom:0;width:0;height:0;z-index:8;pointer-events:none;transition:width .25s ease,height .25s ease}
+.page.l .curl,.book.single .page .curl{left:0;right:auto;background:linear-gradient(45deg,var(--paper-2) 0,var(--paper-2) 47%,rgba(0,0,0,.22) 50%,rgba(0,0,0,.06) 53%,transparent 60%);border-top-right-radius:4px}
+.book:not(.single) .page.r .curl{right:0;background:linear-gradient(-45deg,var(--paper-2) 0,var(--paper-2) 47%,rgba(0,0,0,.22) 50%,rgba(0,0,0,.06) 53%,transparent 60%);border-top-left-radius:4px}
+@media (hover:hover){.book:not(.turning) .page:hover .curl{width:46px;height:46px}}
+.fade-in{animation:fi .3s ease}
+@keyframes fi{from{opacity:0}}
+
+/* side nav arrows */
+.nav-a{position:fixed;top:calc(50% + 3px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,168,83,.3);background:rgba(12,31,29,.6);color:var(--gold);display:grid;place-items:center;cursor:pointer;z-index:30;transition:all .2s;backdrop-filter:blur(6px)}
+.nav-a:hover{background:var(--gold);color:var(--c1)}
+.nav-a:disabled{opacity:.25;pointer-events:none}
+.nav-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav-next{left:18px}.nav-prev{right:18px}
+
+/* ═══ BOTTOM BAR ═══ */
+.bot{position:fixed;bottom:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:1rem;padding:0 1.5rem;background:rgba(12,31,29,.94);border-top:1px solid rgba(212,168,83,.12);z-index:40}
+.bot .info{font-size:.76rem;color:var(--txt3);font-weight:600;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bot .info b{color:var(--cream);font-weight:700}
+.bot .info .ar{font-family:'Amiri',serif;color:var(--gold);font-size:1rem;margin-left:.35rem}
+.scrub{flex:1;direction:rtl;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(250,245,235,.12);outline:none;cursor:pointer}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,168,83,.2)}
+.scrub::-moz-range-thumb{width:16px;height:16px;border:none;border-radius:50%;background:var(--gold)}
+.bot .hint{font-size:.7rem;color:var(--txt3);white-space:nowrap}
+.bot .hint kbd{font-family:inherit;border:1px solid rgba(250,245,235,.18);border-radius:5px;padding:1px 6px;margin:0 2px}
+
+/* toast / notices */
+.toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,20px);opacity:0;background:var(--c3);color:var(--cream);border:1px solid rgba(212,168,83,.3);padding:.6rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;z-index:60;transition:all .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ar{font-family:'Amiri',serif;color:var(--gold);margin-left:.4rem}
+.err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:.85rem;color:var(--meta);padding:2rem}
+.err button{margin-top:.8rem;padding:.5rem 1.2rem;border-radius:50px;border:1px solid var(--frame);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1180px){.bot .hint{display:none}.logo small{display:none}}
+@media(max-width:980px){
+    .ctrls{position:fixed;top:64px;left:0;right:0;flex-wrap:wrap;justify-content:center;padding:.8rem 1rem;background:rgba(12,31,29,.98);border-bottom:1px solid rgba(212,168,83,.15);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s;z-index:45;margin:0}
+    .ctrls.open{transform:none;opacity:1;visibility:visible}
+    .more{display:grid;margin-left:auto}
+    .sel{max-width:none;flex:1 1 150px}
+    #surahCb{flex:1 1 200px;width:auto}#juzCb{flex:0 1 112px}
+}
+@media(max-width:640px){
+    .bar{padding:0 1rem}
+    .bot{padding:0 1rem;gap:.7rem}
+    .nav-a{width:38px;height:38px;top:auto;bottom:68px;transform:none}
+    .nav-next{left:10px}.nav-prev{right:10px}
+    .frame::before,.frame::after{width:9px;height:9px;margin-left:-4.5px}
+}
+@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}
+:fullscreen .stage{top:0;bottom:0}
+:fullscreen .bar,:fullscreen .bot{display:none}
+</style>
+</head>
+<body>
+
+<header class="bar">
+    <a href="index.html" class="logo" aria-label="HidayahMY">
+        <img src="assets/hidayahicon.png" alt="">
+        <span><b>HidayahMY</b><small data-i="mushaf">Mushaf Al-Quran</small></span>
+    </a>
+    <div class="ctrls" id="ctrls">
+        <button class="sel cb-btn" id="surahCb" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Surah" title="Cari surah (/)"><span class="cb-lbl">Surah</span></button>
+        <button class="sel cb-btn" id="juzCb" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Juz"><span class="cb-lbl">Juz</span></button>
+        <label class="pg-box"><span data-i="page">Muka</span>
+            <input class="pg-in" id="pgIn" type="number" min="1" max="604" inputmode="numeric" aria-label="Page">
+            <span>/ 604</span></label>
+        <div class="seg" role="group" aria-label="Font">
+            <button id="fV2" class="on" data-i="v2" title="QCF V2 — Mushaf Madinah">Mushaf</button>
+            <button id="fV4" title="QCF V4 — Tajwid berwarna"><span class="tj-dot"></span><span data-i="v4">Tajwid</span></button>
+        </div>
+        <div class="seg zoom" role="group" aria-label="Font size">
+            <button id="zOut" title="Kecilkan / Smaller (−)" aria-label="Smaller">A−</button><button id="zVal" title="Saiz asal / Reset (0)">100%</button><button id="zIn" title="Besarkan / Larger (+)" aria-label="Larger">A+</button>
+        </div>
+        <div class="seg" id="trSeg" role="group" aria-label="Translation">
+            <span class="seg-ic" title="Terjemahan / Translation"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.4 5 6.6M11 5c-.8 3.6-3.4 6.4-6.5 7.6M13 21l4-9 4 9M14.4 18h5.2"/></svg></span>
+            <button data-tr="off" data-i="trOff">Tiada</button><button data-tr="ms" title="Bahasa Melayu — Abdullah Muhammad Basmeih">MY</button><button data-tr="id" title="Bahasa Indonesia — Kementerian Agama RI">ID</button><button data-tr="en" title="English — Saheeh International">EN</button>
+        </div>
+        <button class="ib" id="themeBtn" aria-label="Theme" title="Siang / Malam">
+            <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <div class="seg" role="group" aria-label="Language">
+            <button id="lEn">EN</button><button id="lMs" class="on">BM</button>
+        </div>
+        <button class="ib" id="fsBtn" aria-label="Fullscreen" title="Skrin penuh (F)">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+    </div>
+    <button class="ib more" id="moreBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+</header>
+
+<main class="stage" id="stage">
+    <button class="nav-a nav-next" id="nextBtn" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="book" id="book"></div>
+    <button class="nav-a nav-prev" id="prevBtn" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</main>
+
+<footer class="bot">
+    <div class="info" id="info"></div>
+    <input class="scrub" id="scrub" type="range" min="1" max="604" value="1" aria-label="Page slider">
+    <div class="hint" data-i="hint">Tarik muka surat untuk selak</div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="sheet-in">
+        <div class="sheet-h"><span id="sheetT"></span><button id="sheetX" aria-label="Close">×</button></div>
+        <div class="sheet-b" id="sheetB"></div>
+        <div class="sheet-f" id="sheetF"></div>
+    </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TOTAL = 604;
+const CDN = 'https://verses.quran.foundation/fonts/quran/hafs';
+const $ = id => document.getElementById(id);
+const book = $('book');
+
+/* ---------- i18n ---------- */
+const T = {
+    ms: {mushaf:'Mushaf Al-Quran', page:'Muka', v2:'Mushaf', v4:'Tajwid', hint:'Tarik muka atau ← → untuk selak · T terjemahan · F skrin penuh',
+         juz:'Juz', surah:'Surah', pageW:'Muka surat', err:'Tidak dapat memuatkan muka surat ini.', retry:'Cuba lagi',
+         noColr:'Pelayar ini tidak menyokong warna tajwid (COLRv1). Guna Chrome, Edge atau Firefox.', ayah:'Ayat',
+         findS:'Cari surah: nama, nombor atau عربي', findJ:'Cari juz', none:'Tiada padanan', ayat:'ayat', mak:'Makkiyyah', mad:'Madaniyyah',
+         trOff:'Tiada', trans:'Terjemahan', trErr:'Terjemahan tidak dapat dimuatkan.', trBy:'Terjemahan', more:'Sambungan'},
+    en: {mushaf:'Al-Quran Mushaf', page:'Page', v2:'Mushaf', v4:'Tajweed', hint:'Drag a page or ← → to turn · T translation · F fullscreen',
+         juz:'Juz', surah:'Surah', pageW:'Page', err:'Could not load this page.', retry:'Retry',
+         noColr:'This browser cannot show tajweed colours (COLRv1). Use Chrome, Edge or Firefox.', ayah:'Ayah',
+         findS:'Search surah: name, number or عربي', findJ:'Search juz', none:'No match', ayat:'verses', mak:'Meccan', mad:'Medinan',
+         trOff:'Off', trans:'Translation', trErr:'Could not load the translation.', trBy:'Translation', more:'Continue'},
+};
+const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+    set(k, v){ try { localStorage.setItem(k, v); } catch {} },
+};
+let lang = store.get('hidayahmy-lang', 'ms') === 'en' ? 'en' : 'ms';
+const t = k => T[lang][k];
+
+/* ---------- state ---------- */
+const ZOOMS = [0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
+const hashPage = parseInt((location.hash.match(/page=(\d+)/) || [])[1], 10);
+const state = {
+    page: clamp(hashPage || parseInt(store.get('hidayahmy-mushaf-page', '1'), 10) || 1),
+    font: store.get('hidayahmy-mushaf-font', 'v2') === 'v4' ? 'v4' : 'v2',
+    theme: store.get('hidayahmy-mushaf-theme', 'paper') === 'night' ? 'night' : 'paper',
+    spread: true,
+    busy: false,
+    tr: ['ms', 'id', 'en'].includes(store.get('hidayahmy-mushaf-tr', 'off')) ? store.get('hidayahmy-mushaf-tr', 'off') : 'off',
+    zoom: ZOOMS.includes(parseFloat(store.get('hidayahmy-mushaf-zoom', '1'))) ? parseFloat(store.get('hidayahmy-mushaf-zoom', '1')) : 1,
+};
+let meta = null;
+const pageCache = new Map();
+const fontCache = new Map();
+let renderToken = 0;
+
+function clamp(p){ return Math.min(TOTAL, Math.max(1, p | 0)); }
+const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ---------- data ---------- */
+function loadPage(p){
+    if (!pageCache.has(p)) {
+        pageCache.set(p, fetch(`assets/quran/pages/${p}.json`).then(r => {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        }).catch(e => { pageCache.delete(p); throw e; }));
+    }
+    return pageCache.get(p);
+}
+function loadFont(p, v){
+    const fam = `qcf_${v}_p${p}`;
+    if (!fontCache.has(fam)) {
+        const url = v === 'v4' ? `${CDN}/v4/colrv1/woff2/p${p}.woff2` : `${CDN}/v2/woff2/p${p}.woff2`;
+        const ff = new FontFace(fam, `url(${url}) format('woff2')`, {display:'block'});
+        fontCache.set(fam, ff.load().then(f => { document.fonts.add(f); return fam; })
+            .catch(e => { fontCache.delete(fam); throw e; }));
+    }
+    return fontCache.get(fam);
+}
+const trCache = new Map();
+let trSources = null;
+function loadTr(lang, p){
+    const key = lang + '/' + p;
+    if (!trCache.has(key)) {
+        trCache.set(key, fetch(`assets/quran/tr/${lang}/${p}.json`).then(r => {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        }).catch(e => { trCache.delete(key); throw e; }));
+    }
+    return trCache.get(key);
+}
+const trSourcesReady = fetch('assets/quran/tr/sources.json').then(r => r.json()).then(x => { trSources = x; }).catch(() => {});
+function prefetch(p){
+    for (const q of [p - 2, p - 1, p + 1, p + 2, p + 3]) {
+        if (q >= 1 && q <= TOTAL) { loadPage(q).catch(()=>{}); loadFont(q, state.font).catch(()=>{}); if (state.tr !== 'off') loadTr(state.tr, q).catch(()=>{}); }
+    }
+}
+
+/* ---------- layout ---------- */
+function measure(){
+    const stage = $('stage');
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const RATIO = 0.655;   // width / height of a Madinah mushaf page
+    // translation layout, as fractions of the page height:
+    const PP = 0.03;       // page margin
+    const MH = 0.86;       // mushaf block height (the Arabic is the main thing on the page)
+    const GAP = 0.02;      // gap between mushaf block and text
+    const flowRatio = cw => 2 * PP + MH * RATIO * (1 + cw) + GAP;   // page width / height
+    const narrow = W < 640;
+    const padY = narrow ? 14 : 22;
+    let padX = narrow ? 12 : 90;
+    let mode = 'off', ratio = RATIO;
+    if (state.tr === 'off') {
+        state.spread = W >= 820 && W > H * 1.05;
+    } else if (W >= 900 && W > H * 0.95) {      // two pages side by side, like the printed book
+        state.spread = true; mode = 'flow'; padX = 72;
+    } else if (W >= 600) {                       // tablet portrait: one page, same layout
+        state.spread = false; mode = 'flow'; padX = 40;
+    } else {                                     // phone: translation under the page
+        state.spread = false; mode = 'stack';
+    }
+    const aw = W - padX * 2, ah = H - padY * 2;
+    const cols = state.spread ? 2 : 1;
+    if (mode === 'flow') {
+        // the outer column soaks up whatever width the screen has spare
+        const cw = Math.max(0.35, Math.min(0.9, ((aw / cols / ah) - 2 * PP - GAP) / (MH * RATIO) - 1));
+        ratio = flowRatio(cw);
+    }
+    const pgh = Math.min(ah, aw / cols / ratio) * state.zoom;    // font size = whole-page zoom
+    const ph = mode === 'flow' ? pgh * MH : pgh;
+    const pw = ph * RATIO;
+    const root = document.documentElement, px = v => Math.floor(v) + 'px';
+    root.dataset.tr = mode;
+    root.style.setProperty('--pw', px(pw));
+    root.style.setProperty('--ph', px(ph));
+    root.style.setProperty('--pgw', px(mode === 'flow' ? pgh * ratio : pw));
+    root.style.setProperty('--pgh', mode === 'stack' ? 'auto' : px(pgh));
+    root.style.setProperty('--pp', px(pgh * PP));
+    root.style.setProperty('--gap', px(pgh * GAP));
+    book.classList.toggle('single', !state.spread);
+    book.classList.toggle('zoomed', state.zoom > 1);
+}
+/* After a turn, start at the top-right of the spread (where reading starts). */
+function resetScroll(){
+    const st = $('stage');
+    st.scrollTop = 0;
+    st.scrollLeft = st.scrollWidth;
+}
+function relayout(){
+    const was = state.spread; measure();
+    if (was !== state.spread) render();
+    else currentPages.forEach(pg => pg._ready && fitPage(pg));
+}
+function setZoom(z){
+    const st = $('stage');
+    const cx = (st.scrollLeft + st.clientWidth / 2) / Math.max(1, st.scrollWidth);
+    const cy = (st.scrollTop + st.clientHeight / 2) / Math.max(1, st.scrollHeight);
+    state.zoom = z; store.set('hidayahmy-mushaf-zoom', String(z));
+    relayout();
+    st.scrollLeft = cx * st.scrollWidth - st.clientWidth / 2;
+    st.scrollTop = cy * st.scrollHeight - st.clientHeight / 2;
+    updateZoomUI();
+}
+function zoomStep(d){
+    const i = ZOOMS.indexOf(state.zoom) + d;
+    if (i >= 0 && i < ZOOMS.length) setZoom(ZOOMS[i]);
+}
+function updateZoomUI(){
+    $('zVal').textContent = Math.round(state.zoom * 100) + '%';
+    $('zOut').disabled = state.zoom === ZOOMS[0];
+    $('zIn').disabled = state.zoom === ZOOMS[ZOOMS.length - 1];
+}
+
+function spreadPages(p){
+    if (!state.spread) return [p];
+    const right = p % 2 ? p : p - 1;           // odd pages sit on the right
+    return [right, right + 1].filter(x => x <= TOTAL);
+}
+
+/* ---------- rendering ---------- */
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+function surahName(s){ return meta ? meta.surahs[s - 1] : null; }
+
+function buildPage(p, side){
+    const page = el('section', `page ${side}` + (p <= 2 ? ' opening' : ''));
+    page.dataset.page = p;
+    // running header in the mushaf's own calligraphy: juz (right) + surah (left)
+    const metaRow = el('div', 'meta');
+    const metaSvg = document.createElementNS(SVGNS, 'svg');
+    const juzT = svgText('qtext'), surT = svgText('qtext');
+    metaSvg.append(juzT, surT); metaRow.append(metaSvg);
+    const frame = el('div', 'frame');
+    const inner = el('div', 'frame-in');
+    const lines = el('div', 'lines loading');
+    inner.append(lines); frame.append(inner);
+    // page number flanked by the mushaf's bracket ornaments
+    const foot = el('div', 'foot');
+    const footSvg = document.createElementNS(SVGNS, 'svg');
+    footSvg.setAttribute('aria-label', 'Page ' + p);
+    const ornR = svgText('pn-o'), ornL = svgText('pn-o'), num = svgText('pn-d');
+    ornR.textContent = ornL.textContent = ORN;
+    num.textContent = arNum(p);
+    num.setAttribute('text-anchor', 'middle');
+    footSvg.append(ornL, num, ornR); foot.append(footSvg);
+    const mus = el('div', 'mus');
+    mus.append(metaRow, frame, foot);
+    // the translation text is a sibling of the floated mushaf so it wraps around it
+    const flow = el('div', 'flow');
+    const trt = el('div', 'trt'), trH = el('div', 'tr-h'), trBody = el('div', 'tr-body');
+    trt.append(trH, trBody);
+    flow.append(mus, trt);
+    const trF = el('div', 'tr-f');
+    const more = el('button', 'tr-more');
+    more.type = 'button';
+    page.append(flow, trF, more, el('div', 'curl'));
+    page._flow = flow; page._trt = trt; page._trH = trH; page._trBody = trBody; page._trF = trF; page._more = more;
+    page._lines = lines; page._juzT = juzT; page._surT = surT; page._metaSvg = metaSvg;
+    page._num = num; page._ornL = ornL; page._ornR = ornR;
+    return page;
+}
+
+function fillPage(page, data, fam){
+    const p = data.p;
+    const lines = page._lines;
+    lines.innerHTML = '';
+    const lineNums = p <= 2 ? [0,1,2,3,4,5,6,7,8,-1] : Array.from({length:15}, (_, i) => i + 1);
+    let firstSurah = null;
+    for (const n of lineNums) {
+        const ln = el('div', 'ln');
+        ln.dataset.line = n;
+        if (n > 0) {
+            const words = data.l[n];
+            if (words) {
+                const lw = el('div', 'lw');
+                lw.style.fontFamily = `'${fam}'`;
+                for (const [s, a, g, end, txt] of words) {
+                    if (firstSurah === null) firstSurah = s;
+                    const w = el('span', end ? 'w end' : 'w');
+                    w.textContent = g;
+                    w.dataset.k = s + ':' + a;
+                    if (txt) w.title = txt;
+                    lw.append(w);
+                }
+                ln.append(lw);
+                ln.classList.add(p <= 2 || (data.c || []).includes(n) ? 'ctr' : 'just');
+            } else if (data.h[n]) {
+                const s = data.h[n];
+                const sh = el('div', 'sh');
+                const img = el('img'); img.src = 'assets/quran/surah_header.png'; img.alt = ''; img.draggable = false;
+                const sm = surahName(s);
+                const name = inkSvg(String.fromCharCode(0xF100 + s - 1), sm ? 'Surah ' + sm[1] : 'Surah');
+                sh.append(img, name);
+                ln.append(sh); ln.classList.add('hdr');
+            } else if (data.b.includes(n)) {
+                const b = el('div', 'bsm');
+                // QBSML glyphs are left-to-right private-use chars: give them in visual order
+                b.append(inkSvg(String.fromCharCode(0xFAD4, 0xFAD6, 0xFAD7, 0xFAD8), 'Bismillah'));
+                ln.append(b); ln.classList.add('bis');
+            }
+        }
+        lines.append(ln);
+    }
+    // running header glyphs (pages 1-2 have none, as in the printed mushaf)
+    // same rule as the printed running header: a surah that begins here wins
+    let startHere = null;
+    for (const n of Object.keys(data.l)) for (const w of data.l[n]) if (w[1] === 1 && !w[3] && (startHere === null || w[0] < startHere)) startHere = w[0];
+    const s = startHere || firstSurah || Object.values(data.h)[0] || 1;
+    const sm = surahName(s);
+    const hasHdr = data.t != null && data.t >= 0;
+    page._juzT.textContent = hasHdr ? String.fromCharCode(0xF1D8 + data.j - 1) : '';
+    page._surT.textContent = hasHdr ? String.fromCharCode(0xF174 + data.t) : '';
+    page._metaSvg.setAttribute('aria-label', hasHdr ? `Juz ${data.j} · ${sm ? sm[1] : ''}` : '');
+    page._surah = s; page._juz = data.j;
+}
+
+/* Surah names and the bismillah (QCF4 QBSML) are drawn in SVG and sized by
+   the glyph's real ink box, so every one of the 114 names sits centred inside
+   the header cartouche regardless of how tall or wide its calligraphy is. */
+const QB = 'QCF4QBSML';
+const qbReady = document.fonts.load('100px ' + QB, String.fromCharCode(0xF100, 0xFAD8)).catch(() => {});
+const SVGNS = 'http://www.w3.org/2000/svg';
+const inkCache = new Map();
+function inkBox(text){
+    if (inkCache.has(text)) return inkCache.get(text);
+    const c = document.createElement('canvas').getContext('2d');
+    c.font = '100px ' + QB;
+    const m = c.measureText(text);
+    const box = {l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, t: -m.actualBoundingBoxAscent, b: m.actualBoundingBoxDescent};
+    if (document.fonts.check('100px ' + QB, text)) inkCache.set(text, box);
+    return box;
+}
+const ORN = String.fromCharCode(0xFAEA);   // bracket ornament (mirrored for the left side)
+function svgText(cls){
+    const t = document.createElementNS(SVGNS, 'text');
+    t.setAttribute('class', cls);
+    return t;
+}
+function inkSvg(text, label){
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', label);
+    const tx = document.createElementNS(SVGNS, 'text');
+    tx.setAttribute('class', 'qtext');
+    tx.textContent = text;
+    svg.append(tx);
+    return svg;
+}
+/* Scale + place the ink of an inkSvg so it fits maxW x maxH (fractions of the
+   W x H box) centred on (cx, cy). */
+function placeInk(svg, W, H, cx, cy, maxW, maxH){
+    if (!svg || !W || !H) return;
+    const tx = svg.firstChild, k = inkBox(tx.textContent);
+    const iw = k.r - k.l, ih = k.b - k.t;
+    if (!(iw > 0 && ih > 0)) return;
+    const sc = Math.min(maxW * W / iw, maxH * H / ih);
+    tx.setAttribute('font-size', (100 * sc).toFixed(2));
+    tx.setAttribute('x', (cx * W - (k.l + k.r) / 2 * sc).toFixed(2));
+    tx.setAttribute('y', (cy * H - (k.t + k.b) / 2 * sc).toFixed(2));
+}
+
+/* Translation column: verses whose ayah marker is on this page, with a
+   divider where a surah begins. Hovering/tapping links verse <-> words. */
+function esc(x){ return x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fillTr(page, lang, verses){
+    const src = trSources && trSources[lang];
+    page._trH.innerHTML = `<span>${t('trans')}</span><span>${src ? esc(src.label) + ' · ' + esc(src.name) : lang.toUpperCase()}</span>`;
+    page._trF.textContent = src ? `${t('trBy')}: ${src.name}` : '';
+    page._more.innerHTML = `${t('more')} <span aria-hidden="true">›</span>`;
+    page._lang = lang;
+    page._trBody.lang = lang;
+    if (!Array.isArray(verses)) { page._trBody.innerHTML = `<div class="tr-msg">${t('trErr')}</div>`; return; }
+    // verses run on in one paragraph per surah, as in printed translations
+    let html = '', open = false;
+    for (const [s, a, txt] of verses) {
+        const sm = surahName(s);
+        if (a === 1 || !open) {
+            if (open) html += '</p>';
+            if (a === 1 && sm) html += `<div class="tv-s">${esc(sm[1])} <b>${sm[2]}</b></div>`;
+            html += '<p class="tp">'; open = true;
+        }
+        html += `<span class="tv" data-k="${s}:${a}"><span class="n">${a}</span>${esc(txt)}</span> `;
+    }
+    page._trBody.innerHTML = html + (open ? '</p>' : '');
+}
+/* Largest font size (within a readable range) at which the page's whole
+   translation fits around the mushaf block. If even the smallest size can't
+   hold it, the page fades out and offers the full text in a reader sheet. */
+function fitTr(page){
+    const trt = page._trt;
+    if (!trt) return;
+    page.classList.remove('tr-over');
+    if (document.documentElement.dataset.tr !== 'flow' || !page._trBody.firstChild) { trt.style.fontSize = ''; return; }
+    const flow = page._flow, pgh = page.offsetHeight;
+    const fits = () => flow.scrollHeight <= flow.clientHeight + 1;
+    let lo = Math.max(8.5, pgh * 0.0118), hi = Math.max(lo, pgh * 0.0155);
+    trt.style.fontSize = hi + 'px';
+    if (fits()) return;
+    for (let i = 0; i < 7; i++) {
+        const mid = (lo + hi) / 2;
+        trt.style.fontSize = mid + 'px';
+        if (fits()) lo = mid; else hi = mid;
+    }
+    trt.style.fontSize = lo + 'px';
+    if (!fits()) page.classList.add('tr-over');
+}
+function openSheet(page, key){
+    const sh = $('sheet');
+    const sm = surahName(page._surah);
+    $('sheetT').textContent = `${t('trans')} · ${t('pageW')} ${page.dataset.page}${sm ? ' · ' + sm[1] : ''}`;
+    $('sheetB').innerHTML = page._trBody.innerHTML;
+    $('sheetB').lang = page._lang || '';
+    $('sheetF').textContent = page._trF.textContent;
+    sh.hidden = false;
+    $('sheetB').scrollTop = 0;
+    const v = key && $('sheetB').querySelector(`.tv[data-k="${key}"]`);
+    if (v) { v.classList.add('hl'); $('sheetB').scrollTop = Math.max(0, v.offsetTop - $('sheetB').offsetTop - 60); }
+    $('sheetX').focus({preventScroll: true});
+}
+function closeSheet(){ $('sheet').hidden = true; }
+
+/* Running header: juz label right-aligned, surah label left-aligned, both on
+   one baseline at the same size (a long multi-surah label may shrink). */
+function placeHeader(page){
+    const svg = page._metaSvg, jt = page._juzT, st = page._surT;
+    if (!jt.textContent) return;
+    const r = svg.getBoundingClientRect(), W = r.width, H = r.height;
+    if (!W || !H) return;
+    const kj = inkBox(jt.textContent), ks = inkBox(st.textContent);
+    const base = (H * 0.7) / (kj.b - kj.t);
+    const sj = Math.min(base, (W * 0.44) / (kj.r - kj.l));
+    const ss = Math.min(base, (W * 0.5) / (ks.r - ks.l));
+    const y = H * 0.55 - (kj.t + kj.b) / 2 * sj;
+    jt.setAttribute('font-size', (100 * sj).toFixed(2));
+    jt.setAttribute('x', (W * 0.985 - kj.r * sj).toFixed(2));
+    jt.setAttribute('y', y.toFixed(2));
+    st.setAttribute('font-size', (100 * ss).toFixed(2));
+    st.setAttribute('x', (W * 0.015 - ks.l * ss).toFixed(2));
+    st.setAttribute('y', y.toFixed(2));
+}
+/* Footer: Arabic page number centred between two mirrored ornaments. */
+function placeFoot(page){
+    const svg = page._num.ownerSVGElement;
+    const r = svg.getBoundingClientRect(), W = r.width, H = r.height;
+    if (!W || !H) return;
+    const num = page._num;
+    num.setAttribute('font-size', (H * 0.62).toFixed(2));
+    num.setAttribute('x', (W / 2).toFixed(2));
+    num.setAttribute('y', (H * 0.72).toFixed(2));
+    let nw = 0; try { nw = num.getComputedTextLength(); } catch {}
+    const k = inkBox(ORN), sc = (H * 0.92) / (k.b - k.t);
+    const ox = W / 2 + nw / 2 + H * 0.18 - k.l * sc;          // right ornament, inner edge after the digits
+    const oy = H * 0.5 - (k.t + k.b) / 2 * sc;
+    for (const o of [page._ornR, page._ornL]) {
+        o.setAttribute('font-size', (100 * sc).toFixed(2));
+        o.setAttribute('x', ox.toFixed(2));
+        o.setAttribute('y', oy.toFixed(2));
+    }
+    page._ornL.setAttribute('transform', `translate(${W.toFixed(2)},0) scale(-1,1)`);
+}
+
+/* Fit the lines: one font size per page so a typical full line fills the
+   frame (justified lines then stretch to the edges, centred lines come from
+   the page data). A rare over-wide line gets its own smaller size. */
+function fitPage(page){
+    const lines = page._lines;
+    const box = lines.getBoundingClientRect();
+    const opening = page.classList.contains('opening');
+    const lineH = box.height / (opening ? 13 : 15);
+    const avail = box.width;
+    const base = Math.min(lineH * 0.78, avail / 15);
+    lines.style.fontSize = base + 'px';
+    const rows = [...lines.querySelectorAll('.ln')];
+    const natural = new Map();
+    rows.forEach(r => {
+        const lw = r.querySelector('.lw');
+        if (!lw) return;
+        lw.style.fontSize = '';
+        lw.style.width = 'auto';            // measure without justification
+        natural.set(r, lw.scrollWidth);
+        lw.style.width = '';
+    });
+    const ref = [...natural].filter(([r]) => opening || r.classList.contains('just')).map(([, w]) => w).sort((a, b) => a - b);
+    let fs = base;
+    if (ref.length) {
+        const target = opening ? ref[ref.length - 1] : ref[Math.floor((ref.length - 1) * 0.75)];
+        fs = Math.min(base * (avail * (opening ? 0.92 : 0.975)) / target, lineH * 0.8);
+        lines.style.fontSize = fs + 'px';
+    }
+    natural.forEach((w, r) => {
+        const width = w * fs / base;
+        if (width > avail * 0.995) r.querySelector('.lw').style.fontSize = (fs * avail * 0.99 / width) + 'px';
+    });
+    rows.forEach(r => {
+        const sh = r.querySelector('.sh');
+        if (sh) {   // inside the oval cartouche of the header frame (centre sits at 44% height)
+            const rc = sh.getBoundingClientRect();
+            placeInk(sh.querySelector('svg'), rc.width, rc.height, 0.5, 0.45, 0.4, 0.56);
+        }
+        const b = r.querySelector('.bsm');
+        if (b) {
+            const rc = b.getBoundingClientRect();
+            placeInk(b.querySelector('svg'), rc.width, rc.height, 0.5, 0.52, 0.6, 0.78);
+        }
+    });
+    placeHeader(page);
+    placeFoot(page);
+    fitTr(page);
+}
+
+async function preparePage(p, side, token){
+    const page = buildPage(p, side);
+    try {
+        const wantTr = state.tr;
+        const [data, fam, , verses] = await Promise.all([loadPage(p), loadFont(p, state.font), qbReady,
+            wantTr === 'off' ? null : loadTr(wantTr, p).catch(() => 'error'), trSourcesReady]);
+        if (token !== renderToken) return null;
+        fillPage(page, data, fam);
+        if (wantTr !== 'off') fillTr(page, wantTr, verses);
+        page._ready = true;
+    } catch (e) {
+        page._error = true;
+    }
+    return page;
+}
+
+function showError(page){
+    page._lines.classList.remove('loading');
+    const box = el('div', 'err');
+    box.innerHTML = `<div>${t('err')}<br><button>${t('retry')}</button></div>`;
+    box.querySelector('button').onclick = () => render();
+    page._lines.append(box);
+}
+
+let currentPages = [];
+const measureBox = el('div', 'measure');
+document.body.append(measureBox);
+
+async function render(){
+    const token = ++renderToken;
+    if (turn) turn.abort();
+    const nums = spreadPages(state.page);
+    const sides = state.spread ? ['r', 'l'] : ['r'];
+    const prepared = await Promise.all(nums.map((p, i) => preparePage(p, sides[i], token)));
+    if (token !== renderToken) return;
+    book.innerHTML = '';
+    prepared.forEach(pg => book.append(pg));
+    currentPages = prepared;
+    await document.fonts.ready;
+    if (token !== renderToken) return;
+    prepared.forEach(pg => {
+        if (pg._error) return showError(pg);
+        fitPage(pg);
+        pg._lines.classList.remove('loading');
+    });
+    book.classList.remove('fade-in'); void book.offsetWidth; book.classList.add('fade-in');
+    resetScroll();
+    updateUI();
+    prefetch(state.page);
+}
+
+/* Build + fit a page off-screen so it can be shown mid-turn. */
+async function preparePageFitted(p, side, token){
+    const pg = await preparePage(p, side, token);
+    if (!pg || token !== renderToken) return null;
+    measureBox.append(pg);
+    if (pg._error) showError(pg);
+    else { fitPage(pg); pg._lines.classList.remove('loading'); }
+    return pg;
+}
+
+/* ---------- page turn ----------
+   A turn is one sheet rotating around the spine. `progress` is 0..180:
+   0 = sheet lying where it started, 180 = sheet fully turned over.
+   RTL book: "next" lifts the LEFT page over to the right; "prev" lifts the
+   RIGHT page over to the left. In single-page mode the sheet pivots on the
+   page's right edge (next turns it away, prev brings the previous one back). */
+let turn = null;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+class Turn {
+    constructor(dir){
+        this.dir = dir;
+        this.spread = state.spread;
+        const cur = spreadPages(state.page);
+        const target = dir === 'next' ? cur[cur.length - 1] + 1 : cur[0] - step();
+        if (target < 1 || target > TOTAL || !currentPages.length || currentPages.some(p => !p._ready)) { this.invalid = true; return; }
+        this.target = target;
+        this.token = renderToken;
+        this.pw = book.clientWidth / (this.spread ? 2 : 1);
+        const nums = spreadPages(target);
+        const sides = this.spread ? ['r', 'l'] : ['r'];
+        this.fresh = nums.map((p, i) => buildPage(p, sides[i]));     // placeholders until loaded
+        this.ready = Promise.all(nums.map((p, i) => preparePageFitted(p, sides[i], this.token))).then(pages => {
+            if (pages.some(p => !p)) { this.dead = true; return; }
+            pages.forEach((pg, i) => {
+                const ph = this.fresh[i];
+                pg.className = ph.className;
+                pg.style.cssText = ph.style.cssText;
+                if (ph.parentNode) ph.replaceWith(pg);
+                this.fresh[i] = pg;
+            });
+        });
+    }
+    mount(){
+        const f = this.fresh, old = currentPages;
+        const sheet = el('div', 'flip');
+        let front, back, under = null;
+        if (this.spread) {
+            if (this.dir === 'next') { front = old[1].cloneNode(true); back = f[0]; under = f[1]; sheet.classList.add('on-l'); under.classList.add('under', 'slot-l'); }
+            else { front = old[0].cloneNode(true); back = f[1]; under = f[0]; sheet.classList.add('on-r'); under.classList.add('under', 'slot-r'); }
+        } else if (this.dir === 'next') {
+            front = old[0].cloneNode(true); back = el('section', 'page blank'); under = f[0];
+            sheet.classList.add('on-l', 'pivot-r'); under.classList.add('under', 'slot-l');
+        } else {
+            front = f[0]; back = el('section', 'page blank'); sheet.classList.add('on-l', 'pivot-r');
+        }
+        front.classList.add('front'); back.classList.add('back');
+        front.querySelectorAll('.w.hl').forEach(w => w.classList.remove('hl'));
+        this.shF = el('div', 'shade'); this.shB = el('div', 'shade');
+        this.cast = el('div', 'cast');
+        front.append(this.shF); back.append(this.shB);
+        sheet.append(front, back);
+        if (under) { under.append(this.cast); book.append(under); }
+        book.append(sheet);
+        this.sheet = sheet; this.under = under; this.front = front; this.back = back;
+        book.classList.add('turning');
+        this.set(0);
+    }
+    set(progress){
+        this.progress = Math.max(0, Math.min(180, progress));
+        const p = this.progress;
+        let rot;
+        if (this.spread) rot = this.dir === 'next' ? p : -p;
+        else rot = this.dir === 'next' ? p : 180 - p;
+        this.sheet.style.transform = `rotateY(${rot}deg)`;
+        const lift = Math.sin(Math.abs(rot) * Math.PI / 180);       // 0 flat .. 1 standing up
+        const turned = Math.abs(rot) > 90;
+        this.shF.style.opacity = (turned ? 0 : lift * .55).toFixed(3);
+        this.shB.style.opacity = (turned ? lift * .45 : 0).toFixed(3);
+        if (this.under) this.cast.style.opacity = (Math.abs(rot) < 90 ? lift * .5 : lift * .25).toFixed(3);
+        // keep the sheet's shadow on the side facing the spine
+        this.sheet.style.filter = `drop-shadow(${(this.dir === 'next' ? -1 : 1) * (turned ? -1 : 1) * lift * 14}px 6px ${8 + lift * 18}px rgba(0,0,0,${(.12 + lift * .22).toFixed(2)}))`;
+    }
+    fromDrag(dx){
+        const k = this.spread ? this.pw : this.pw / 2;
+        const c = this.dir === 'next' ? 1 - dx / k : 1 + dx / k;
+        this.set(Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI);
+    }
+    animateTo(target, ms, ease){
+        return new Promise(res => {
+            const from = this.progress, t0 = performance.now();
+            if (ms <= 0 || from === target) { this.set(target); return res(); }
+            const tick = now => {
+                if (this.aborted) return res();
+                const t = Math.min(1, (now - t0) / ms);
+                this.set(from + (target - from) * ease(t));
+                t < 1 ? requestAnimationFrame(tick) : res();
+            };
+            requestAnimationFrame(tick);
+        });
+    }
+    async release(complete, auto){
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const target = complete ? 180 : 0;
+        const dist = Math.abs(target - this.progress) / 180;
+        await this.animateTo(target, reduce ? 0 : auto ? 720 : 140 + 420 * dist, auto ? easeInOut : easeOut);
+        if (this.aborted) return;
+        if (complete) {
+            await this.ready;
+            if (this.aborted) return;
+            if (this.dead || this.token !== renderToken) { this.cleanup(); render(); return; }
+            this.commit();
+        } else {
+            this.cleanup();
+        }
+    }
+    commit(){
+        this.cleanup();
+        book.innerHTML = '';
+        this.fresh.forEach(pg => {
+            pg.classList.remove('under', 'slot-l', 'slot-r', 'back', 'front');
+            pg.style.cssText = '';
+            book.append(pg);
+        });
+        currentPages = this.fresh;
+        state.page = this.target;
+        store.set('hidayahmy-mushaf-page', String(this.target));
+        history.replaceState(null, '', '#page=' + this.target);
+        resetScroll();
+        updateUI();
+        prefetch(this.target);
+    }
+    cleanup(){
+        this.sheet && this.sheet.remove();
+        this.under && this.under.remove();
+        this.cast && this.cast.remove();
+        this.shF && this.shF.remove(); this.shB && this.shB.remove();
+        book.classList.remove('turning');
+        if (turn === this) turn = null;
+    }
+    abort(){ this.aborted = true; this.cleanup(); }
+}
+
+/* ---------- navigation ---------- */
+function step(){ return state.spread ? 2 : 1; }
+function go(p){
+    p = clamp(p);
+    const same = spreadPages(p)[0] === spreadPages(state.page)[0] && currentPages.length;
+    state.page = p;
+    store.set('hidayahmy-mushaf-page', String(p));
+    history.replaceState(null, '', '#page=' + p);
+    if (same) { updateUI(); return; }
+    render();
+}
+async function autoTurn(dir){
+    if (turn) return;
+    const t = new Turn(dir);
+    if (t.invalid) return;
+    turn = t;
+    await Promise.race([t.ready, new Promise(r => setTimeout(r, 450))]);
+    if (t.aborted) return;
+    t.mount();
+    t.release(true, true);
+}
+function next(){ autoTurn('next'); }
+function prev(){ autoTurn('prev'); }
+
+/* ---------- UI ---------- */
+function updateUI(){
+    const nums = spreadPages(state.page);
+    // describe the page the reader asked for (e.g. a surah opening on the left page)
+    const first = currentPages.find(pg => +pg.dataset.page === state.page) || currentPages[0];
+    $('pgIn').value = state.page;
+    $('scrub').value = state.page;
+    $('prevBtn').disabled = nums[0] <= 1;
+    $('nextBtn').disabled = nums[nums.length - 1] >= TOTAL;
+    if (first && first._surah && meta) {
+        const sm = meta.surahs[first._surah - 1];
+        surahCb.set(sm[0]);
+        juzCb.set(first._juz);
+        $('info').innerHTML = `<b>${sm[1]}</b><span class="ar">${sm[2]}</span> · ${t('juz')} ${first._juz} · ${t('pageW')} ${nums.join('–')}`;
+        document.title = `${sm[1]} · ${t('pageW')} ${nums.join('–')} - HidayahMY`;
+    }
+    document.documentElement.dataset.font = state.font;
+    $('fV2').classList.toggle('on', state.font === 'v2');
+    $('fV4').classList.toggle('on', state.font === 'v4');
+    document.querySelectorAll('#trSeg button').forEach(b => b.classList.toggle('on', b.dataset.tr === state.tr));
+    $('lEn').classList.toggle('on', lang === 'en');
+    $('lMs').classList.toggle('on', lang === 'ms');
+}
+function applyLang(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i]').forEach(e => { e.textContent = t(e.dataset.i); });
+    if (meta) fillSelects();
+    updateUI();
+}
+function fillSelects(){
+    surahCb.setItems(meta.surahs.map(s => ({
+        value: s[0], label: s[1], ar: s[2],
+        sub: `${s[3]} ${t('ayat')} · ${s[5] === 'makkah' ? t('mak') : t('mad')} · ${t('pageW')} ${s[4]}`,
+        btn: `${s[0]}. ${s[1]}`, btnAr: s[2],
+        keys: [s[1], MY_NAMES[s[0] - 1], ...(MY_ALIAS[s[0]] || [])], arKey: s[2],
+    })), t('findS'));
+    juzCb.setItems(meta.juz.map((p, i) => ({
+        value: i + 1, label: `${t('juz')} ${i + 1}`, sub: `${t('pageW')} ${p}`, btn: `${t('juz')} ${i + 1}`,
+        ar: 'الجزء ' + arNum(i + 1), keys: [], arKey: '',
+    })), t('findJ'));
+}
+
+/* ---------- searchable picker ---------- */
+// Malaysian (JAKIM-style) spellings so "Kahfi", "Yasin", "Taubah" all match.
+const MY_NAMES = ["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra'","Al-Kahfi","Maryam","Taha","Al-Anbiya'","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara'","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba'","Fatir","Yasin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadalah","Al-Hasyr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba'","An-Nazi'at","'Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takathur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kauthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+const MY_ALIAS = {1:['Ummul Kitab'],9:['Bara-ah'],17:['Bani Israil'],40:["Al-Mu'min"],41:['Ha Mim Sajdah'],47:['Al-Qital'],67:['Tabarak'],76:['Ad-Dahr'],78:["'Amma"],94:['Al-Insyirah','Alam Nasyrah'],111:['Al-Lahab','Tabbat'],112:['Qul Huwallah']};
+const ARTICLE = /^(al|an|ar|as|at|az|ad|adh|adz|ash|asy|ath)[\s'-]+/;
+function loose(x){
+    return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '')
+        .replace(/sy|sh/g, 's').replace(/th|ts/g, 's').replace(/dh|dz|zh/g, 'z').replace(/kh/g, 'k')
+        .replace(/q/g, 'k').replace(/ee|ie/g, 'i').replace(/oo|ou/g, 'u').replace(/(.)\1+/g, '$1')
+        .replace(/h$/, '');
+}
+function arNorm(x){
+    return x.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, '');
+}
+function nameKeys(names){
+    const out = new Set();
+    for (const n of names) if (n) {
+        out.add(loose(n));
+        out.add(loose(n.toLowerCase().replace(ARTICLE, '')));
+    }
+    return [...out].filter(Boolean);
+}
+
+class Combo {
+    constructor(btn, onPick){
+        this.btn = btn; this.onPick = onPick; this.items = []; this.value = null; this.shown = [];
+        this.pop = el('div', 'cb-pop');
+        this.pop.hidden = true;
+        this.pop.innerHTML = '<div class="cb-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="cb-q" type="search" autocomplete="off" spellcheck="false"></div><ul class="cb-list" role="listbox"></ul>';
+        document.body.append(this.pop);
+        this.q = this.pop.querySelector('.cb-q');
+        this.list = this.pop.querySelector('.cb-list');
+        btn.addEventListener('click', e => { e.stopPropagation(); this.pop.hidden ? this.open() : this.close(); });
+        this.q.addEventListener('input', () => this.filter());
+        this.q.addEventListener('keydown', e => this.key(e));
+        this.list.addEventListener('mousemove', e => { const li = e.target.closest('li'); if (li) this.activate(+li.dataset.i, false); });
+        this.list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) this.pick(this.shown[+li.dataset.i]); });
+        document.addEventListener('pointerdown', e => { if (!this.pop.hidden && !this.pop.contains(e.target) && !btn.contains(e.target)) this.close(); });
+        window.addEventListener('resize', () => { if (!this.pop.hidden) this.place(); });
+    }
+    setItems(items, placeholder){
+        this.items = items.map(it => ({...it, k: nameKeys(it.keys), a: arNorm(it.arKey || '')}));
+        this.q.placeholder = placeholder;
+        if (this.value != null) this.set(this.value);
+    }
+    set(v){
+        this.value = v;
+        const it = this.items.find(i => i.value === v);
+        if (!it) return;
+        this.btn.innerHTML = `<span class="cb-lbl">${it.btn}</span>` + (it.btnAr ? `<span class="cb-ar">${it.btnAr}</span>` : '');
+    }
+    place(){
+        const r = this.btn.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+        const w = Math.min(Math.max(r.width, this.items.length > 40 ? 360 : 240), vw - 24);
+        this.pop.style.width = w + 'px';
+        this.pop.style.left = Math.max(12, Math.min(r.left, vw - w - 12)) + 'px';
+        this.pop.style.top = (r.bottom + 6) + 'px';
+        this.pop.style.maxHeight = Math.max(220, Math.min(480, vh - r.bottom - 24)) + 'px';
+    }
+    open(){
+        combos.forEach(c => c !== this && c.close());
+        this.pop.hidden = false; this.btn.setAttribute('aria-expanded', 'true');
+        this.q.value = ''; this.filter(); this.place();
+        const cur = this.shown.findIndex(i => i.value === this.value);
+        this.activate(cur < 0 ? 0 : cur, true, 'center');
+        this.q.focus({preventScroll: true});
+    }
+    close(){
+        if (this.pop.hidden) return;
+        this.pop.hidden = true; this.btn.setAttribute('aria-expanded', 'false');
+        if (document.activeElement === this.q) this.btn.focus({preventScroll: true});
+    }
+    filter(){
+        const raw = this.q.value.trim();
+        let res = this.items;
+        if (raw) {
+            const num = /^\d+$/.test(raw) ? +raw : null;
+            const ar = /[\u0600-\u06FF]/.test(raw) ? arNorm(raw) : '';
+            const ql = loose(raw), qa = loose(raw.toLowerCase().replace(ARTICLE, ''));
+            const scored = [];
+            for (const it of this.items) {
+                let sc = 0;
+                if (num != null) { if (it.value === num) sc = 100; else if (String(it.value).startsWith(raw)) sc = 50; }
+                else if (ar) { if (it.a.startsWith(ar)) sc = 80; else if (it.a.includes(ar)) sc = 60; }
+                else for (const k of it.k) {
+                    if (k === ql || k === qa) sc = Math.max(sc, 100);
+                    else if (k.startsWith(qa) || k.startsWith(ql)) sc = Math.max(sc, 80);
+                    else if (qa.length > 1 && k.includes(qa)) sc = Math.max(sc, 60);
+                    else if (k.length >= 3 && (ql.startsWith(k) || qa.startsWith(k))) sc = Math.max(sc, 55);
+                }
+                if (sc) scored.push([sc, it]);
+            }
+            res = scored.sort((a, b) => b[0] - a[0] || a[1].value - b[1].value).map(x => x[1]);
+        }
+        this.shown = res;
+        this.list.innerHTML = res.length ? res.map((it, i) =>
+            `<li role="option" data-i="${i}" class="${it.value === this.value ? 'cur' : ''}"><span class="cb-n">${it.value}</span><span class="cb-t"><b>${it.label}</b><small>${it.sub}</small></span>${it.ar ? `<span class="cb-ar">${it.ar}</span>` : ''}</li>`).join('')
+            : `<div class="cb-empty">${t('none')}</div>`;
+        this.activate(0, true);
+    }
+    activate(i, scroll, block = 'nearest'){
+        const lis = this.list.children;
+        if (!this.shown.length) return;
+        i = Math.max(0, Math.min(this.shown.length - 1, i));
+        if (lis[this.act]) lis[this.act].classList.remove('act');
+        this.act = i; lis[i].classList.add('act');
+        if (scroll) lis[i].scrollIntoView({block});
+    }
+    key(e){
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.activate(this.act + 1, true); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.activate(this.act - 1, true); }
+        else if (e.key === 'PageDown') { e.preventDefault(); this.activate(this.act + 8, true); }
+        else if (e.key === 'PageUp') { e.preventDefault(); this.activate(this.act - 8, true); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (this.shown[this.act]) this.pick(this.shown[this.act]); }
+        else if (e.key === 'Escape') { e.preventDefault(); this.close(); }
+        e.stopPropagation();
+    }
+    pick(it){ this.set(it.value); this.close(); this.onPick(it.value); }
+}
+const combos = [];
+const surahCb = new Combo($('surahCb'), v => { go(meta.surahs[v - 1][4]); closeMenu(); });
+const juzCb = new Combo($('juzCb'), v => { go(meta.juz[v - 1]); closeMenu(); });
+combos.push(surahCb, juzCb);
+let toastTimer;
+function toast(html, ms = 2200){
+    const e = $('toast'); e.innerHTML = html; e.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('show'), ms);
+}
+
+/* tajweed (COLRv1) support check: draw a glyph and look for coloured pixels */
+let colrChecked = false;
+async function checkColr(){
+    if (colrChecked || state.font !== 'v4') return;
+    colrChecked = true;
+    try {
+        const fam = await loadFont(2, 'v4');
+        const c = document.createElement('canvas'); c.width = 120; c.height = 60;
+        const x = c.getContext('2d');
+        x.font = `48px '${fam}'`; x.fillStyle = '#000'; x.fillText('ﱁﱂﱃ', 4, 46);
+        const d = x.getImageData(0, 0, 120, 60).data;
+        for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] > 100 && (Math.abs(d[i] - d[i + 1]) > 40 || Math.abs(d[i + 1] - d[i + 2]) > 40)) return;
+        }
+        toast(t('noColr'), 6000);
+    } catch {}
+}
+
+/* ---------- events ---------- */
+$('nextBtn').onclick = next;
+$('prevBtn').onclick = prev;
+$('pgIn').addEventListener('change', e => go(parseInt(e.target.value, 10) || 1));
+$('scrub').addEventListener('input', e => { $('pgIn').value = e.target.value; });
+$('scrub').addEventListener('change', e => go(parseInt(e.target.value, 10)));
+function setFont(f){
+    if (state.font === f) return;
+    state.font = f; store.set('hidayahmy-mushaf-font', f);
+    updateUI(); render(); checkColr();
+}
+function setTr(lang){
+    if (state.tr === lang) return;
+    state.tr = lang; store.set('hidayahmy-mushaf-tr', lang);
+    measure(); updateUI(); render();
+}
+document.querySelectorAll('#trSeg button').forEach(b => b.onclick = () => setTr(b.dataset.tr));
+$('fV2').onclick = () => setFont('v2');
+$('fV4').onclick = () => setFont('v4');
+function setTheme(th){
+    state.theme = th; store.set('hidayahmy-mushaf-theme', th);
+    document.documentElement.dataset.reader = th;
+}
+$('themeBtn').onclick = () => setTheme(state.theme === 'night' ? 'paper' : 'night');
+$('lEn').onclick = () => { lang = 'en'; store.set('hidayahmy-lang', 'en'); applyLang(); };
+$('lMs').onclick = () => { lang = 'ms'; store.set('hidayahmy-lang', 'ms'); applyLang(); };
+function toggleFs(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(()=>{});
+}
+$('fsBtn').onclick = toggleFs;
+$('zIn').onclick = () => zoomStep(1);
+$('zOut').onclick = () => zoomStep(-1);
+$('zVal').onclick = () => setZoom(1);
+function closeMenu(){ $('ctrls').classList.remove('open'); }
+$('moreBtn').onclick = () => $('ctrls').classList.toggle('open');
+$('stage').addEventListener('click', closeMenu);
+
+document.addEventListener('keydown', e => {
+    if (e.target.matches && e.target.matches('input,select')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === '/' || ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K'))) { e.preventDefault(); if (innerWidth <= 980) $('ctrls').classList.add('open'); setTimeout(() => surahCb.open(), innerWidth <= 980 ? 260 : 0); }
+    else if (e.key === 'f' || e.key === 'F') toggleFs();
+    else if (e.key === 't' || e.key === 'T') { const o = ['off', 'ms', 'id', 'en']; setTr(o[(o.indexOf(state.tr) + 1) % o.length]); }
+    else if (e.key === '+' || e.key === '=') zoomStep(1);
+    else if (e.key === '-' || e.key === '_') zoomStep(-1);
+    else if (e.key === '0') setZoom(1);
+});
+
+// drag a page: the sheet follows the pointer like a real page
+let drag = null, suppressClick = false;
+book.addEventListener('pointerdown', e => {
+    if (turn || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.pointerType !== 'mouse' && state.zoom > 1) return;   // zoomed: finger pans, arrows turn
+    drag = {x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, samples: [[performance.now(), e.clientX]]};
+});
+window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved) {
+        if (Math.abs(dx) < 8) { if (Math.abs(dy) > 12) drag = null; return; }
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        const t = new Turn(dx > 0 ? 'next' : 'prev');       // RTL: pull right to go forward
+        if (t.invalid) { drag = null; return; }
+        turn = t; t.mount(); drag.moved = true; drag.turn = t;
+        book.classList.add('dragging');
+        try { book.setPointerCapture(e.pointerId); } catch {}
+    }
+    e.preventDefault();
+    drag.turn.fromDrag(dx);
+    drag.samples.push([performance.now(), e.clientX]);
+    if (drag.samples.length > 6) drag.samples.shift();
+});
+function endDrag(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    book.classList.remove('dragging');
+    if (!d.moved) return;
+    suppressClick = true; setTimeout(() => suppressClick = false, 0);
+    const [t0, x0] = d.samples[0], [t1, x1] = d.samples[d.samples.length - 1];
+    const v = (x1 - x0) / Math.max(1, t1 - t0) * (d.turn.dir === 'next' ? 1 : -1);   // px/ms toward completion
+    const cancelled = e.type === 'pointercancel';
+    d.turn.release(!cancelled && (d.turn.progress > 90 || (v > .45 && d.turn.progress > 12)) && !(v < -.45));
+}
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+
+// tap a word: highlight the whole ayah across the spread
+// (words and their translation verse light up together)
+book.addEventListener('click', e => {
+    if (suppressClick || turn) return;
+    const more = e.target.closest('.tr-more');
+    if (more) { openSheet(more.closest('.page')); return; }
+    const tv = e.target.closest('.tv');
+    if (tv && document.documentElement.dataset.tr === 'flow') {   // margin text is small: read it in the popup
+        book.querySelectorAll('.w.hl, .tv.hl').forEach(x => x.classList.remove('hl'));
+        book.querySelectorAll(`.w[data-k="${tv.dataset.k}"]`).forEach(x => x.classList.add('hl'));
+        openSheet(tv.closest('.page'), tv.dataset.k);
+        return;
+    }
+    const w = e.target.closest('.w, .tv');
+    book.querySelectorAll('.w.hl, .tv.hl').forEach(x => x.classList.remove('hl'));
+    if (!w) return;
+    const k = w.dataset.k;
+    book.querySelectorAll(`[data-k="${k}"]`).forEach(x => x.classList.add('hl'));
+    if (w.classList.contains('w')) {        // bring the verse into view in a scrolling column
+        const tv = book.querySelector(`.tv[data-k="${k}"]`);
+        const body = tv && tv.closest('.tr-body.scroll');
+        if (body) body.scrollTo({top: tv.offsetTop - body.clientHeight / 3, behavior: 'smooth'});
+    }
+    const [s, a] = k.split(':');
+    const sm = meta && meta.surahs[s - 1];
+    if (sm) toast(`${sm[1]} · ${t('ayah')} ${a}<span class="ar">${sm[2]} ${arNum(a)}</span>`);
+});
+
+$('sheetX').onclick = closeSheet;
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+let hoverK = null;
+book.addEventListener('mouseover', e => {
+    const x = e.target.closest('.w, .tv');
+    const k = x && !turn ? x.dataset.k : null;
+    if (k === hoverK) return;
+    if (hoverK) book.querySelectorAll('.hv').forEach(n => n.classList.remove('hv'));
+    hoverK = k;
+    if (k && document.documentElement.dataset.tr !== 'off') book.querySelectorAll(`[data-k="${k}"]`).forEach(n => n.classList.add('hv'));
+});
+book.addEventListener('mouseleave', () => { hoverK = null; book.querySelectorAll('.hv').forEach(n => n.classList.remove('hv')); });
+
+let rT;
+window.addEventListener('resize', () => {
+    clearTimeout(rT);
+    rT = setTimeout(relayout, 120);
+});
+window.addEventListener('hashchange', () => {
+    const p = parseInt((location.hash.match(/page=(\d+)/) || [])[1], 10);
+    if (p && p !== state.page) go(p);
+});
+
+/* ---------- boot ---------- */
+setTheme(state.theme);
+measure();
+updateZoomUI();
+applyLang();
+fetch('assets/quran/meta.json').then(r => r.json()).then(m => {
+    meta = m; fillSelects(); render().then(checkColr);
+}).catch(() => render());
+})();
+</script>
+</body>
+</html>

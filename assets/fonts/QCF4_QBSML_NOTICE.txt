@@ -1,0 +1,7 @@
+QCF4_QBSML font
+
+Source: MohamadHajjRabee/quran-qcf4
+https://github.com/MohamadHajjRabee/quran-qcf4
+
+Quranic header and Bismillah glyph font based on the Madinah Mushaf 1441H
+edition and the King Fahd Glorious Quran Printing Complex calligraphy.
